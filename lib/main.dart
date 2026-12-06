@@ -136,16 +136,24 @@ class _HomeState extends State<_Home> {
     super.dispose();
   }
 
+  Future<String> _defaultVaultPath() async {
+    if (Platform.isWindows) {
+      final directory = p.dirname(Platform.resolvedExecutable);
+      if (await File(p.join(directory, 'portable.mode')).exists()) {
+        return p.join(directory, 'authenticator.vault');
+      }
+    }
+    return p.join(
+      (await getApplicationSupportDirectory()).path,
+      'authenticator.vault',
+    );
+  }
+
   Future<void> _open([String? selectedPath]) async {
     Vault? vault;
     try {
       final path =
-          selectedPath ??
-          widget.vaultPath ??
-          p.join(
-            (await getApplicationSupportDirectory()).path,
-            'authenticator.vault',
-          );
+          selectedPath ?? widget.vaultPath ?? await _defaultVaultPath();
       final candidate = File(p.normalize(p.absolute(path)));
       final absolute = await candidate.exists()
           ? await candidate.resolveSymbolicLinks()

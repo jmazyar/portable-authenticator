@@ -27,6 +27,8 @@ Use `-d windows` or `-d macos` on those platforms. For Android and iOS, start an
 
 The vault lives in the platform's application support directory by default. **Vault settings** shows the file path. On desktop, **Choose vault folder** on the lock screen opens or creates `authenticator.vault` in the selected folder. On desktop and mobile, **Vault settings → Import encrypted backup** merges a backup into the current vault after you enter the backup password.
 
+On Windows, extract the portable release ZIP to a writable folder and double-click `portable_authenticator.exe`. The app uses `authenticator.vault` beside the executable. Close the app before moving the folder, and keep the DLLs, `data` folder, and `portable.mode` file with it.
+
 On Windows and Linux, you can also pass a writable vault path as the executable's first argument:
 
 ```sh

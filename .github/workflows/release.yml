@@ -78,8 +78,21 @@ jobs:
         run: |
           flutter build windows --release --no-pub
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bundle = 'build/windows/x64/runner/Release'
+          foreach ($dll in @('msvcp140.dll', 'vcruntime140.dll', 'vcruntime140_1.dll')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $bundle $dll) -PathType Leaf)) {
+              throw "Windows bundle is missing $dll"
+            }
+          }
           New-Item -ItemType Directory -Force dist
-          Compress-Archive -Path 'build/windows/x64/runner/Release/*' -DestinationPath 'dist/portable-authenticator-windows-x64.zip'
+          Compress-Archive -Path "$bundle/*" -DestinationPath 'dist/portable-authenticator-windows-x64.zip'
+          $marker = Join-Path $bundle 'portable.mode'
+          New-Item -ItemType File -Path $marker
+          try {
+            Compress-Archive -Path "$bundle/*" -DestinationPath 'dist/portable-authenticator-windows-x64-portable.zip'
+          } finally {
+            Remove-Item -LiteralPath $marker
+          }
       - name: Package macOS app
         if: runner.os == 'macOS'
         run: |

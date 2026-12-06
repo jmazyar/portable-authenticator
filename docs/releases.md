@@ -18,7 +18,7 @@ The [Build release workflow](../.github/workflows/release.yml) runs formatting, 
 
 | Target | GitHub release files |
 | --- | --- |
-| Windows x64 | ZIP with the executable and its supporting files |
+| Windows x64 | Standard ZIP and a portable ZIP. Both include the runtime DLLs. The portable ZIP keeps the vault beside the executable. |
 | Linux x64 and ARM64 | One `.tar.gz` bundle per architecture. GTK 3 is required at runtime. |
 | macOS Intel and Apple silicon | Universal `.app` in a ZIP. Developer ID signing and notarization are separate from this workflow. |
 | Android and APK-compatible Huawei devices | Signed universal APK for direct installation and AAB for store submission. A debug-signed APK with a separate application ID is built when production signing is unconfigured. |
