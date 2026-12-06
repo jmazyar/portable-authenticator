@@ -1,0 +1,12 @@
+.dart_tool/
+.flutter-plugins-dependencies
+.tooling/
+.packages
+build/
+coverage/
+*.vault
+*.vault.lock
+*.vault.tmp
+
+.idea/
+*.iml
